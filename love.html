@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sorry My Love ❤️</title>
+
+<style>
+body {
+  text-align: center;
+  font-family: Arial;
+  margin-top: 50px;
+  background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fad0c4, #ffdde1);
+  background-size: 400% 400%;
+  animation: gradient 10s ease infinite;
+}
+
+@keyframes gradient {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  margin: 10px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#yesBtn {
+  background-color: #4CAF50;
+  color: white;
+}
+
+#noBtn {
+  background-color: #f44336;
+  color: white;
+  position: relative;
+}
+
+h2 {
+  color: #333;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2 id="typing"></h2>
+
+<div id="questions"></div>
+
+<button id="yesBtn" onclick="yesClicked()">Yes ❤️</button>
+<button id="noBtn" onmouseover="moveNo()">No 😅</button>
+
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// Typing effect
+let text = "I’m really sorry... You mean everything to me 🥺❤️";
+let i = 0;
+function typeWriter() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 50);
+  }
+}
+typeWriter();
+
+// Questions
+let questions = [
+  "Do you really love me? ❤️",
+  "Do you miss me? 😔",
+  "Am I important to you? 💛",
+  "Will you forgive me? 🙏",
+  "Do you want us to be happy again? 😊",
+  "Do you still care about us? 💞",
+  "Will you stay with me? 🥺",
+  "Can we start fresh again? 🌸"
+];
+
+let container = document.getElementById("questions");
+
+questions.forEach(q => {
+  let p = document.createElement("p");
+  p.innerText = q;
+  container.appendChild(p);
+});
+
+// Moving NO button
+function moveNo() {
+  let btn = document.getElementById("noBtn");
+  btn.style.position = "absolute";
+  btn.style.top = Math.random() * 500 + "px";
+  btn.style.left = Math.random() * 500 + "px";
+}
+
+// YES clicked
+function yesClicked() {
+  document.body.innerHTML = `
+    <h1>Yayyy!! 💃🕺❤️</h1>
+    <p>Thank you for forgiving me 😭💖</p>
+    <p>I promise to make you happy always 💛</p>
+    <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+  `;
+}
+
+</script>
+
+</body>
+</html>
